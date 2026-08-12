@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ptBR } from "@clerk/localizations";
+import { Button } from "@/client/ui/elements/button";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,8 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ClerkProvider localization={ptBR}>
           <header className="flex justify-end items-center gap-4 p-4 border-b">
             <Show when="signed-out">
-              <SignInButton />
-              <SignUpButton />
+              <SignInButton>
+                <Button variant="ghost">Entrar</Button>
+              </SignInButton>
+              <SignUpButton>
+                <Button>Criar conta</Button>
+              </SignUpButton>
             </Show>
             <Show when="signed-in">
               <UserButton />

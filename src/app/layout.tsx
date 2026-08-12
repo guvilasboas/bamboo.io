@@ -10,6 +10,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ptBR } from "@clerk/localizations";
 import { Button } from "@/client/ui/elements/button";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,6 +51,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </header>
           {children}
         </ClerkProvider>
+        <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
